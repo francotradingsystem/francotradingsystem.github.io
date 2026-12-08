@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ritorno da TikTok · Franco Trading System</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 64px 16px; }
+</style>
+<script>
+  // TikTok non accetta redirect su localhost: torna qui (dominio verificato) e la pagina passa
+  // code e state al Social Manager sul PC. Il code da solo non vale nulla: per avere il token servono
+  // il Client secret e il code_verifier, che restano sul PC.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('state') && (q.get('code') || q.get('error'))) {
+      location.replace('http://localhost:3001/auth/tiktok/callback' + location.search);
+    }
+  })();
+</script>
+</head>
+<body>
+<main>
+  <h1>Ritorno da TikTok</h1>
+  <p>Ti sto riportando al Social Manager sul tuo computer. Se non succede nulla, controlla che sia acceso
+  (<code>npm run dev</code>) e riprova il collegamento da “I miei account”.</p>
+  <p><a href="../">Franco Trading System</a></p>
+</main>
+</body>
+</html>
